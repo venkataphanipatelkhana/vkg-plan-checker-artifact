@@ -1,0 +1,12 @@
+[PrefixDeclaration]
+:       urn:vkg:
+
+[MappingDeclaration] @collection [[
+mappingId M1
+target <urn:case:current:{customer_id}:{case_id}> :status {status} ; :summary {summary} ; :customer {customer_id} .
+source SELECT case_id, customer_id, status, summary FROM current_cases
+
+mappingId M2
+target <urn:case:legacy:{account_id}:{legacy_case_id}> :status {state} ; :summary {description} ; :customer {customer_id} .
+source SELECT l.legacy_case_id, l.account_id, l.state, l.description, c.customer_id FROM legacy_cases l JOIN crosswalk c ON l.account_id=c.account_id
+]]

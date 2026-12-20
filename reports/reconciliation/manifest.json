@@ -1,0 +1,155 @@
+{
+  "timestamp": "2026-12-20T00:55:02.427827+00:00",
+  "commands": [
+    {
+      "command": [
+        "<ARTIFACT_ROOT>/.venv/bin/python3.12",
+        "-m",
+        "reconciliation.audit"
+      ],
+      "cwd": "<ARTIFACT_ROOT>",
+      "exit_code": 0,
+      "stdout": "primary-stdout.txt",
+      "stderr": "primary-stderr.txt"
+    },
+    {
+      "command": [
+        "<ARTIFACT_ROOT>/.venv/bin/python3.12",
+        "-m",
+        "vkg_coverage.demo"
+      ],
+      "cwd": "<ARTIFACT_ROOT>",
+      "exit_code": 0,
+      "stdout": "fixed-demo-stdout.txt",
+      "stderr": "fixed-demo-stderr.txt"
+    },
+    {
+      "command": [
+        "<ARTIFACT_ROOT>/.venv/bin/python3.12",
+        "-m",
+        "unittest",
+        "integration.test_security",
+        "-v"
+      ],
+      "cwd": "<ARTIFACT_ROOT>",
+      "exit_code": 0,
+      "stdout": "local-integration-units-stdout.txt",
+      "stderr": "local-integration-units-stderr.txt"
+    },
+    {
+      "command": [
+        "<ARTIFACT_ROOT>/.venv/bin/python3.12",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "cwd": "<BASELINE_TMP>",
+      "exit_code": 0,
+      "stdout": "legacy-units-stdout.txt",
+      "stderr": "legacy-units-stderr.txt"
+    },
+    {
+      "command": [
+        "<ARTIFACT_ROOT>/.venv/bin/python3.12",
+        "-m",
+        "generated.run"
+      ],
+      "cwd": "<BASELINE_TMP>",
+      "exit_code": 1,
+      "stdout": "historical-generated-stdout.txt",
+      "stderr": "historical-generated-stderr.txt"
+    },
+    {
+      "command": [
+        "<ARTIFACT_ROOT>/.venv/bin/python3.12",
+        "-m",
+        "vkg_coverage.demo"
+      ],
+      "cwd": "<BASELINE_TMP>",
+      "exit_code": 0,
+      "stdout": "legacy-demo-stdout.txt",
+      "stderr": "legacy-demo-stderr.txt"
+    },
+    {
+      "command": [
+        "docker",
+        "info"
+      ],
+      "cwd": "<ARTIFACT_ROOT>",
+      "exit_code": 1,
+      "stdout": "docker-readiness-stdout.txt",
+      "stderr": "docker-readiness-stderr.txt"
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "version"
+      ],
+      "cwd": "<ARTIFACT_ROOT>",
+      "exit_code": 0,
+      "stdout": "compose-readiness-stdout.txt",
+      "stderr": "compose-readiness-stderr.txt"
+    }
+  ],
+  "primary_gate": "PASSED",
+  "historical_preservation": {
+    "original_cases": 3612,
+    "rerun_cases": 3612,
+    "same_case_seed_failure_signatures": true
+  },
+  "integration": {
+    "docker_runtime": "BLOCKED",
+    "compose_v2_identified": false,
+    "service_stack": "NOT_RUN",
+    "context_propagation_live": "NOT_RUN",
+    "engine_query_live": "NOT_RUN",
+    "engine_provenance": "UNIMPLEMENTED",
+    "engine_plan_inspection": "UNIMPLEMENTED",
+    "semantic_adapter": "UNIMPLEMENTED"
+  },
+  "git_revision": "UNAVAILABLE: not a git repository",
+  "working_tree": "UNAVAILABLE: content-addressed isolated project",
+  "artifact_sha256": {
+    "reports/reconciliation/REPORT.md": "a5d2d3447f5fa86d3746cf79e9f33bb402498fe7d326c6344d1cd87601d8ec90",
+    "reports/reconciliation/cases.jsonl": "ce732a65e79d210ab35e573e560fe8ff8b5c81da32f04bf5839c8f24cada8c81",
+    "reports/reconciliation/compose-readiness-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/reconciliation/compose-readiness-stdout.txt": "62c76a9daafd09a275d42085383ad3b091c44ab3abcaad7a5195488b70fdcd7c",
+    "reports/reconciliation/docker-readiness-stderr.txt": "b3e1297b7dbb7cbab082f6d22acd6727f6b65a8fa5de657370d2b3a7f7194925",
+    "reports/reconciliation/docker-readiness-stdout.txt": "582adb6afb5ea958be2302d883159607a670f3b434bf3157e5384931e41890b2",
+    "reports/reconciliation/evidence-index.json": "a57a7a9d645f2ef7dbbaebf69aa928ab99e2fcd203e2d4d9459eea796880533e",
+    "reports/reconciliation/fixed-demo-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/reconciliation/fixed-demo-stdout.txt": "f83c8e133e0914f3375aeafcfaaffceffb76dce037236e6d3e8fafebc10e1e82",
+    "reports/reconciliation/historical-generated-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/reconciliation/historical-generated-stdout.txt": "b3dccd64dda372de66c4f0ac59c8643858d42dc35be43a6711530dd03eeb1551",
+    "reports/reconciliation/historical-rerun/generated/cases.jsonl": "35e237d24873ba5e88103e158816407f5e173fe5adf90328d5301b97392bb86a",
+    "reports/reconciliation/historical-rerun/generated/failures.json": "3013f1da479f9dfa21afc374a2b01aac4f4925ab2007390513386aea0c3e31af",
+    "reports/reconciliation/historical-rerun/generated/summary.json": "e1338e59730314ad1c107e551c46ac63c0d20d9c6e35e104799d90a9dd016456",
+    "reports/reconciliation/legacy-demo-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/reconciliation/legacy-demo-stdout.txt": "c77088599b615b1f275f7b05f24cabd86a5d6f2fdcff89f95206ec84fce66be3",
+    "reports/reconciliation/legacy-units-stderr.txt": "621f0d6ebe9d8e9d5cd7f29a61c718ec2d67737e67dd3f530a6d04a16be708ae",
+    "reports/reconciliation/legacy-units-stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/reconciliation/local-integration-units-stderr.txt": "e40f2b3646d6f751d065004e90cf86d7a1758c2a9a09239f4eb66b58311569ae",
+    "reports/reconciliation/local-integration-units-stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/reconciliation/primary-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/reconciliation/primary-stdout.txt": "1b106aef2b640df4f2f500ab7043abf3219d578b80745ed75f86576d86f91901",
+    "reports/reconciliation/replay-cases.jsonl": "aaef16837f4d00ea5a0133fafa67cf451be8493f0bad9d9e660c4d78940a91ed",
+    "reports/reconciliation/replay-summary.json": "f05bdc711a86fef6161942bf273c14f304ae023339aab4a90b9dfbd823468683",
+    "reports/reconciliation/summary.json": "ce19f77784c0b61c3fc079f6536a51eb1d606c36bce8119ef2596b1d1af50368"
+  },
+  "dependencies_installed": false,
+  "root_source_sha256": {
+    "compose.yaml": "4dd6fdce10ed8bd8336c40be3841e9fc1e56b3dc00a46053188757506e0233f9",
+    "run_checks.py": "f391c33308333d82975ab6e2b159956bf83742bf56b5e74d41920efeb8d91e5d"
+  },
+  "release_metadata": {
+    "path_fields_normalized": true,
+    "hashes_refreshed_after_three_commands": true,
+    "reason": "Standalone audit and targeted replay update outputs after run_all; public metadata must describe final release bytes.",
+    "run_all_report_scope": "REPORT.md and component logs are from command 1; summary/cases are command 2 and replay outputs command 3.",
+    "unmodified_runner_manifest_sha256": "20d0eb30a189cd5f9366c0992a3221b5a46b66f2c7fcb69ffa39c1287590e016"
+  }
+}

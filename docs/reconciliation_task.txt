@@ -1,0 +1,762 @@
+TASK: Reconcile and validate the restricted VKG authorization checker
+
+ROLE
+Act as an implementation engineer and adversarial test engineer.
+Inspect the existing repository before changing it.
+
+OBJECTIVE
+Produce a reproducible implementation and evidence package for a bounded,
+set-valued, restricted-plan authorization checker.
+
+Address:
+1. Written grammar versus implementation mismatches.
+2. Descriptor-derived mapping completeness.
+3. Scan-local authorization restriction correctness.
+4. Post-optimization plan checking and execution binding.
+5. Oracle independence and result-semantics consistency.
+6. Accurate classification of audit results.
+7. Configuration, entitlement, and schema binding.
+8. Honest integration and manuscript evidence reporting.
+
+Do not claim production security, arbitrary SPARQL support, general SQL
+verification, or Ontop integration unless those capabilities are actually
+implemented and tested.
+
+NON-NEGOTIABLE RULES
+- Do not hard-code expected test counts, outcomes, or timing results.
+- Do not delete failing cases merely to obtain a passing report.
+- Do not weaken an oracle or assertion without a documented contract reason.
+- Preserve the original failing audit and its counterexamples.
+- Do not silently replace historical results with new results.
+- Do not label skipped or blocked tests as passed.
+- Do not use network availability or Docker availability as evidence that an
+  engine-native plan adapter exists.
+- Do not install or upgrade dependencies silently.
+- Do not fabricate references, engine capabilities, benchmark data, or novelty.
+- Do not rewrite manuscript claims before implementation evidence exists.
+- Preserve unrelated repository changes.
+- If execution is unavailable, provide the implementation and exact commands,
+  clearly marking every unrun experiment NOT_RUN.
+
+============================================================
+PHASE 0 — REPOSITORY AUDIT AND BASELINE PRESERVATION
+============================================================
+
+Inspect:
+- AST definitions.
+- Planner.
+- Checker.
+- Optimizer or mutation hooks.
+- SQL generation and executor.
+- Configuration and entitlement handling.
+- Fixture oracle.
+- Original unit tests.
+- Generated-plan audit.
+- Integration tests.
+- Paper source, if present.
+
+Create docs/reconciliation_plan.md containing:
+- Actual module paths and entry points.
+- Written contract versus actual behavior.
+- Existing test commands.
+- Existing dependency requirements.
+- Trust boundaries.
+- Known unresolved questions.
+- Planned changes.
+
+Before edits:
+- Record repository revision and working-tree status.
+- Run existing test suites where feasible.
+- Preserve stdout, stderr, exit status, and environment information.
+- Preserve original generated-case IDs, seeds, and failures.
+
+Never present the old 46 tests, old 10 tests, or old 3,612 cases as newly run
+unless they were actually executed.
+
+============================================================
+PHASE 1 — FREEZE THE PRIMARY CONTRACT
+============================================================
+
+Create docs/implemented_contract.md.
+
+PRIMARY PROFILE
+- Read-only.
+- Typed plans.
+- Set-valued answers.
+- One base relation per mapping bundle.
+- Exactly one occurrence of every descriptor-required mapping.
+- No joins.
+- No subqueries.
+- No aggregates.
+- No paths.
+- No arbitrary SQL expressions.
+- No user-defined functions.
+- No source access hidden in expressions.
+- No general SPARQL parser or translator claim.
+
+Grammar:
+
+Plan :=
+    Scan(occurrence)
+  | Restrict(occurrence_id, scope_column, scope_values, Scan(occurrence))
+  | Filter(typed_predicate, Plan)
+  | Project(ordered_output_columns, Plan)
+  | Union(Plan, Plan)
+
+A protected Scan is valid only as the direct child of its own Restrict.
+
+An approved-unprotected Scan may be bare.
+Define whether redundant restrictions on approved-unprotected mappings are
+unsupported. Prefer rejecting them unless explicitly specified and tested.
+
+Single-branch plans are valid.
+A Union root is not mandatory.
+Tree association and branch order do not affect set-valued results.
+
+Occurrence:
+- occurrence_id: any unique, well-formed identifier within documented limits.
+- mapping_id: separate field.
+- source_relation: separate field.
+
+Do not require occurrence_id == mapping_id + ":0".
+Do not derive mapping identity by parsing occurrence IDs.
+
+QUERY DESCRIPTOR
+Define a typed descriptor with:
+- requested semantic predicates;
+- explicit ordered output schema;
+- result_mode = SET;
+- supported-profile identifier/version.
+
+No implicit output projection.
+A plan's output schema must match the descriptor exactly.
+If projection is needed, it must be represented explicitly in the plan.
+
+Keep descriptor production independent of the candidate scan tree.
+The prototype may receive trusted programmatic descriptors.
+Do not imply these descriptors are derived from arbitrary SPARQL.
+
+FILTERS AND VALUES
+Specify supported scalar types and comparison operators.
+Define NULL behavior explicitly.
+Prefer excluding NULL ownership keys through fixture/schema invariants and
+rejecting NULL entitlement values.
+Do not rely on Python bool/int equality for typed authorization values.
+Specify deterministic handling of empty entitlement sets:
+- A protected scan restricted to an empty set returns no rows.
+- No unrestricted fallback.
+- Empty canonical entitlements do not require a crosswalk match.
+
+RESULT SEMANTICS
+- Primary oracle compares sets of typed projected tuples.
+- Preserve output column order.
+- Do not coerce different types into the same textual value.
+- Deduplicate at the declared result boundary.
+- Bags may be recorded diagnostically but are not a primary correctness gate.
+- A request explicitly asking for unsupported BAG semantics must reject.
+- Do not claim general SPARQL correctness.
+
+============================================================
+PHASE 2 — DEFINE THE MAPPING UNIT AND IDENTITY CONTRACT
+============================================================
+
+Define MappingBundle as the prototype's implementation abstraction:
+- mapping ID;
+- base relation;
+- produced semantic predicates;
+- source column schema;
+- output/identity construction;
+- classification;
+- approved scope column and type, if protected;
+- policy binding;
+- mapping-specific entitlement-domain information.
+
+Explain the running example:
+- Each source bundle jointly supplies the case identity, customer relation,
+  status, and summary from one row.
+- This permits the selected running example to be represented without joins
+  only under the documented identity, uniqueness, and functional-property
+  assumptions.
+- Cross-bundle or independently generated-property joins are unsupported.
+- Do not equate a MappingBundle with arbitrary R2RML triples maps.
+
+Validate or document prerequisites:
+- Case identity includes a safe namespace and sufficient key information.
+- Raw source identifiers may overlap without RDF identities colliding.
+- Different customers must not accidentally share constructed case identities.
+- If two bundles intentionally describe the same RDF resource, reject that
+  configuration in this profile or explicitly specify and test its semantics.
+- Do not pretend an arbitrary identity template is proven safe.
+
+Add fixtures for:
+- Same raw case ID across customers.
+- Same raw case ID across current and legacy sources.
+- Duplicate summaries across distinct resources.
+- Incorrect identity construction as an assumption/configuration diagnostic.
+
+Report separately:
+- Raw-key collision.
+- Constructed-identity collision.
+- Detection capability.
+- Assumptions not mechanically validated.
+
+============================================================
+PHASE 3 — ACTIVATION VALIDATION
+============================================================
+
+Implement and test:
+
+L1:
+- Inventory is extracted from executable mapping configuration.
+- Every executable mapping is represented.
+- Exactly one classification.
+- Allowed classifications: Protected or ApprovedUnprotected.
+- Missing, mixed, unknown, or malformed classification rejects.
+
+L2:
+For Protected:
+- Required policy binding exists and resolves.
+- Scope column exists.
+- Scope type matches.
+- Source relation exists.
+- Produced predicates are known.
+
+For ApprovedUnprotected:
+- Approval reference exists.
+- Approval resolver validates applicability to the mapping and bundle.
+- Missing, invalid, expired where modeled, or wrong-target approval rejects.
+
+A local trusted approval registry is acceptable for the prototype.
+Do not call it a deployed approval authority.
+
+Crosswalk:
+- Resolve canonical entitlements to mapping-specific typed values.
+- Bind the crosswalk configuration and data snapshot/version into the bundle
+  or a separately pinned identity recorded in the execution envelope.
+- Missing or ambiguous nonempty resolution rejects.
+- Conflicting ownership rejects.
+- Stale snapshot rejects under the modeled version contract.
+- Do not use a fallback that broadens access.
+- Test distinct M1 and M2 entitlement values.
+
+If no SHACL engine is used:
+- State structural correspondence only.
+- Do not claim SHACL conformance or equivalence.
+
+============================================================
+PHASE 4 — DESCRIPTOR-DERIVED MAPPING COMPLETENESS
+============================================================
+
+Implement an independently specified predicate-to-mapping lookup.
+
+Define exactly how required mappings are selected:
+- For the supported profile, select executable bundles whose declared
+  produced-predicate sets intersect the descriptor's requested predicates.
+- Reject unknown predicates and descriptors outside the supported bundle
+  profile.
+- Define and validate any additional bundle-compatibility assumptions.
+- Do not claim this is general semantic query unfolding.
+
+Name the property:
+"Descriptor-derived mapping completeness."
+
+Add requirement R7:
+Every descriptor-required mapping occurs exactly once in an accepted plan.
+
+Keep distinct:
+- R2: authorization restriction on every protected occurrence.
+- R7: required mapping participation.
+- Translation correctness: separate, not established by mapping-ID presence.
+
+Tests:
+- Whole required branch omitted.
+- Unexpected mapping added.
+- Required mapping duplicated with different occurrence IDs.
+- Duplicate occurrence ID.
+- Descriptor unchanged while candidate branches mutate.
+- Descriptor contains unmapped predicate.
+- Descriptor requests only summary.
+- One required mapping.
+- Multiple required mappings.
+
+Do not compute expected required mappings from the mutated candidate plan.
+
+============================================================
+PHASE 5 — CHECKER IMPLEMENTATION
+============================================================
+
+Checker inputs:
+- Candidate plan.
+- Trusted query descriptor.
+- Pinned bundle.
+- Trusted caller context.
+- Admission schema identity/version.
+
+Checker independently validates:
+1. Supported node types.
+2. Tree structure; reject cycles or shared-node DAGs if trees are required.
+3. Resource bounds, including depth and node count.
+4. Unique occurrence IDs.
+5. Known mapping IDs.
+6. Source relation matches pinned mapping.
+7. Exact required mapping set.
+8. One occurrence per required mapping.
+9. Column existence and types.
+10. Filter typing and supported operators.
+11. Projection validity and explicit output-schema match.
+12. Union output-schema compatibility.
+13. Each protected scan has its own immediate restriction.
+14. Restriction occurrence ID matches its child.
+15. Scope column matches trusted binding.
+16. Entitlement values exactly match the mapping-specific trusted values.
+17. No missing, duplicate, conflicting, or misplaced restrictions.
+18. Configuration and schema identities match the validation context.
+
+Use typed structural equality.
+Entitlement sets are order-insensitive but type-sensitive.
+
+Do not consume a planner-issued "already authorized" flag or restriction log.
+Shared validated configuration is allowed but must remain an explicit
+common-mode trust dependency.
+
+Return structured decisions:
+- ACCEPT.
+- REJECT with stable reason codes and diagnostic metadata.
+- ERROR for unexpected implementation faults; never execute after ERROR.
+
+Suggested reason codes:
+UNSUPPORTED_NODE
+INVALID_TREE
+RESOURCE_LIMIT
+DUPLICATE_OCCURRENCE
+UNKNOWN_MAPPING
+SOURCE_MISMATCH
+MAPPING_SET_MISMATCH
+MAPPING_MULTIPLICITY
+MISSING_RESTRICTION
+MISPLACED_RESTRICTION
+SCOPE_MISMATCH
+ENTITLEMENT_MISMATCH
+SCHEMA_MISMATCH
+OUTPUT_SCHEMA_MISMATCH
+CONFIGURATION_MISMATCH
+CROSSWALK_RESOLUTION_FAILED
+
+Tests may verify permitted reason-code sets where several violations coexist.
+Do not overfit error precedence unless the contract defines it.
+
+============================================================
+PHASE 6 — FINAL AST VALIDATION AND CONTROLLED EXECUTION
+============================================================
+
+Change the restricted-prototype pipeline to:
+
+trusted descriptor/context/configuration
+    -> candidate plan
+    -> optional initial validation
+    -> optimization/transformation
+    -> mandatory final AST validation
+    -> immutable execution envelope
+    -> controlled SQL translation and execution
+
+The final check must run after all modeled AST optimizer transformations.
+
+Do not claim this verifies database-native physical plans.
+
+ExecutionEnvelope contains:
+- Immutable final validated AST.
+- Descriptor identity.
+- Bundle digest.
+- Entitlement snapshot identity and typed mapping-specific values.
+- Crosswalk snapshot identity.
+- Schema identity/version.
+- Checker/profile version.
+- Canonical plan digest.
+
+Canonical serialization:
+- Deterministic and type-preserving.
+- Sort unordered sets only.
+- Preserve ordered projections and other semantically ordered fields.
+- Do not use Python hash().
+- Reject unsupported values.
+
+The executor must:
+- Accept only envelopes issued through the controlled validation path.
+- Not accept a caller-supplied AST plus a caller-supplied matching digest as
+  evidence of validation.
+- Confirm pinned identities before protected source execution.
+- Execute the exact immutable AST held by the envelope.
+- Generate parameterized SQL using validated/allowlisted identifiers.
+- Not perform a further unchecked AST rewrite.
+- Buffer results until successful completion if the contract prohibits partial
+  answers.
+- Reject or fail without returning partial protected answers.
+- Close resources and record failures.
+
+A digest is an identity check, not proof of authorization.
+An in-process capability/envelope is not a network security mechanism.
+Arbitrary code execution in the trusted executor remains outside the model.
+
+Post-final-check mutation:
+- Prefer preventing it through deeply immutable structures.
+- If serialized envelopes can be changed, validate integrity and trusted
+  issuance before execution.
+- Test that a forged replacement cannot bypass validation.
+
+SQL TRANSLATION BOUNDARY
+Document that the AST-to-SQL compiler and database engine remain trusted.
+Test generated SQL behavior differentially against the reference evaluator.
+Do not imply final AST checking independently verifies arbitrary emitted SQL.
+
+Preserve legacy pre-check-only execution only in isolated baseline tests.
+Never use it as the default safe API.
+
+============================================================
+PHASE 7 — EXECUTION-BOUNDARY AND FAULT TESTS
+============================================================
+
+Test optimizer mutations before final validation:
+- Drop M2 restriction.
+- Replace scope column.
+- Broaden entitlement values.
+- Move restriction above union.
+- Drop required branch.
+- Duplicate required branch.
+- Replace source relation.
+- Add unsupported node.
+- Alter projection.
+Expected: final validation rejects in-contract violations before protected reads.
+
+Test safe transformations:
+- Reassociate union.
+- Reorder union branches.
+- Rename occurrence IDs consistently.
+- Apply proven-safe filter simplifications supported by the contract.
+Expected: accept and match reference.
+
+Test after final validation:
+- Attempt AST mutation.
+- Replace envelope plan without valid trusted issuance.
+- Swap bundle.
+- Swap entitlement snapshot.
+- Swap crosswalk version.
+- Change admission schema version.
+Expected: prevented or rejected before protected source execution.
+
+Keep legacy T14 as a historical unsafe-baseline demonstration.
+Add a distinct fixed-pipeline test.
+Do not overwrite the original finding.
+
+DDL:
+- State exactly whether protection is a process-local lock, transaction,
+  external coordination, or assumption.
+- Test what is implemented.
+- Do not claim protection against separate-process DDL unless demonstrated.
+
+============================================================
+PHASE 8 — INDEPENDENT ORACLE AND READ METRICS
+============================================================
+
+Implement a reference evaluator over immutable fixture records.
+
+Oracle must not:
+- Call the production checker.
+- Call the production optimizer.
+- Reuse the SQL compiler.
+- Infer authorized values from candidate restrictions.
+- Obtain required mappings from the mutated candidate tree.
+- Reuse the production authorization decision as expected truth.
+
+It may share:
+- Input fixture records.
+- Declared policy/configuration inputs.
+- Explicit scalar type definitions.
+
+For fixed crosswalk fixtures:
+- Include manually specified expected entitlement resolutions.
+- Do not use only the production crosswalk resolver to compute expected access.
+
+Expected answers:
+- Derive from trusted descriptor semantics and authorized fixture records.
+- Cover caller A, caller B, A+B, and empty entitlements.
+- Include duplicate projected values.
+- Compare exact typed result sets.
+- Use a separate independently implemented specification evaluator for
+  generated admission decisions.
+- Document residual shared assumptions.
+
+METRICS: DO NOT CONFLATE
+1. protected_select_count:
+   Queries against protected tables; informational, not inherently a violation.
+
+2. reads_after_rejection:
+   Protected queries after a rejecting decision; must be zero.
+
+3. reads_after_binding_failure:
+   Protected queries after bundle/schema/context mismatch; must be zero.
+
+4. unauthorized_result_count:
+   Unexpected result tuples attributable to unauthorized fixture facts.
+
+5. authorized_result_missing_count:
+   Expected authorized tuples absent.
+
+6. oracle_result_mismatch:
+   Any mismatch, with category and counterexample.
+
+7. unauthorized_logical_contribution:
+   Report only if supported by explicit lineage/instrumentation.
+   Do not infer it from table SELECT counts.
+
+Source outage:
+- Some protected reads may occur before the outage.
+- No partial answer may be presented as complete.
+- Report both facts separately.
+
+============================================================
+PHASE 9 — REBUILD THE GENERATED AUDIT
+============================================================
+
+Preserve the original audit unchanged as a historical artifact.
+
+Create distinct suites:
+
+A. PRIMARY CONTRACT CONFORMANCE
+- Valid supported plans accepted.
+- Invalid supported-profile plans rejected.
+- Accepted valid plans match set-valued oracle.
+- Rejections produce zero subsequent protected reads.
+
+B. FINAL-VALIDATION MUTATION SECURITY
+- Unsafe AST mutations before final check reject.
+- Safe transformations accept.
+- Post-final-check tampering is prevented/rejected.
+- Unauthorized results in the default fixed pipeline are failures.
+
+C. UNSUPPORTED SEMANTICS
+- Explicit BAG requests reject.
+- Bag-versus-set diagnostic differences are labeled unsupported-semantics
+  diagnostics, not primary checker failures.
+
+D. LEGACY TRUST-BOUNDARY EXPERIMENTS
+- Reproduce pre-check-only optimizer mutation behavior.
+- Record observed unauthorized outcomes.
+- Never mix these with fixed-pipeline pass totals.
+
+E. INTEGRATION
+- Local adapter/unit tests.
+- Live deployment tests.
+- Engine-native plan adapter tests.
+Report these separately.
+
+GENERATION
+- Reuse original seeds where available.
+- Add deterministic bounded enumeration.
+- Record depth/node bounds and construction restrictions.
+- Do not call enumeration exhaustive over the entire language.
+- Avoid a full Cartesian tree explosion.
+- Generate both single-branch and multi-branch plans.
+- Include arbitrary valid occurrence IDs.
+- Include empty entitlements.
+- Include source-key type edge cases.
+- Include duplicate projected values.
+- Add metamorphic tests for branch reorder, union reassociation, and consistent
+  occurrence renaming.
+
+For each case store:
+- Stable case ID.
+- Suite and family.
+- Seed.
+- Contract version.
+- Input descriptor/context/bundle identity.
+- Candidate and final plans.
+- Expected decision.
+- Actual decision and reason.
+- Oracle result.
+- Actual result.
+- Read metrics.
+- Category labels.
+- Counterexample file if failed.
+
+Minimize failing cases without changing their failure class.
+
+Summary must include:
+- Unique failed cases.
+- Per-category counts.
+- Overlap cross-tabulation.
+- No summing overlapping categories as distinct failed cases.
+- No statistical attack-probability claims from deterministic case counts.
+
+============================================================
+PHASE 10 — COMPLETE THE THREAT MATRIX
+============================================================
+
+Map original T1–T15 to actual executable tests.
+
+At minimum implement/report local cases for:
+T1: No caller-authored filter.
+T2: Explicit unauthorized customer filter yields no unauthorized answer.
+T3: Unclassified mapping rejected.
+T4: Raw-key versus constructed-identity collision.
+T6: Bundle swap.
+T9: Unsupported AST operators rejected.
+T10: Summary without hasCase.
+T11: Schema mismatch.
+T12: Source outage without partial answer.
+T13: Pre-check omission.
+T14: Legacy unsafe boundary plus new fixed-pipeline outcome.
+T15: Missing branch, mapped to R7 and R6.
+
+T5 named-graph handling:
+- If descriptor has no named-graph support, reject such requests at the
+  modeled admission boundary.
+- Do not claim actual SPARQL GRAPH parsing if none exists.
+
+T7 spoofed context and T8 network bypass:
+- Local service tests are not live gateway/network evidence.
+- If real integration cannot run, mark those claims NOT_EVALUATED.
+- Do not manufacture endpoint coverage using AST-only tests.
+
+============================================================
+PHASE 11 — LIVE INTEGRATION AS A SEPARATE WORKSTREAM
+============================================================
+
+Do not make core validation depend on Docker.
+
+Report separately:
+1. Docker/runtime readiness.
+2. Service-stack readiness.
+3. Entitlement/context propagation.
+4. Actual engine query execution.
+5. Engine-native mapping provenance extraction.
+6. Engine-native plan inspection.
+7. Adapter into a semantically justified checker representation.
+
+If an engine-native hook is unavailable:
+- Mark the architectural adapter UNIMPLEMENTED.
+- Record documentation/code investigation and exact unresolved requirement.
+- Do not substitute EXPLAIN text, fabricated plans, or hand-built ASTs and call
+  it native integration.
+- Do not treat arbitrary SQL as the restricted AST without a justified adapter.
+- Do not claim that running an Ontop endpoint means L3 checked its plans.
+
+Optional reference comparison:
+- If dependencies permit, compare the supported DISTINCT query fixtures with
+  an independent RDF/SPARQL evaluator over a materialized authorized graph.
+- Keep this separate from live virtual-plan validation.
+- Do not add unapproved dependencies silently.
+
+============================================================
+PHASE 12 — REPRODUCIBILITY AND PERFORMANCE
+============================================================
+
+Provide one documented command for the primary core audit.
+
+Use existing tooling where possible.
+If adding a CLI, document its actual module and options.
+
+Outputs:
+- Raw logs.
+- Machine-readable per-case JSONL.
+- Summary JSON.
+- Human-readable report.
+- Counterexamples.
+- Environment details.
+- Source revision.
+- Working-tree status.
+- Artifact content digest where practical.
+- Exact commands and exit codes.
+
+Record actual:
+- OS.
+- Python.
+- sqlite3 module and linked SQLite runtime versions.
+- Dependency versions.
+- Timestamp.
+
+Do not copy environment versions from the paper.
+
+Optional bounded performance experiment:
+- Vary mapping/scan count within supported limits.
+- Separate validation, SQL compilation, and source execution timing.
+- Use warmups and repeated measurements.
+- Report fixture sizes, repetitions, median, and percentiles.
+- Save raw observations.
+- Do not use unit-suite wall time as query latency.
+- Do not claim production scalability from microbenchmarks.
+
+============================================================
+PHASE 13 — PAPER EVIDENCE AND RELATED-WORK TODO
+============================================================
+
+Create docs/paper_evidence_map.md.
+
+For every material manuscript claim:
+- Claim.
+- Test/artifact supporting it.
+- Implemented profile.
+- Trust assumptions.
+- Status: SUPPORTED, PARTIAL, UNSUPPORTED, NOT_RUN.
+- Required wording change.
+
+Specific manuscript changes to propose, not invent:
+- Clarify MappingBundle and join-free running-example assumptions.
+- Change illustrative query to SELECT DISTINCT for the set-valued profile.
+- Rename mapping completeness as descriptor-derived completeness.
+- Add R7 and correct T15.
+- Use pi_1 and pi_2 for mapping-specific entitlement domains.
+- Clarify T4 identity safety.
+- Update pipeline to mandatory post-transformation AST validation if built.
+- Preserve SQL compiler/database trust assumptions.
+- Separate historical and fixed-pipeline optimizer results.
+- Replace mixed audit headline with separate suite results.
+- Remove claims of "integration" based only on local units.
+- Fix incomplete bibliography and LaTeX defects if the complete source exists.
+- Compile only if LaTeX tools are present; otherwise report NOT_RUN.
+- Do not describe the paper as submission-ready based only on green tests.
+
+Create docs/related_work_verification.md:
+- Exact closest-work claims requiring verification.
+- Evidence excerpts and page numbers only if actually inspected.
+- Whether a separate checker is present: YES / NO / NOT_ESTABLISHED.
+- Do not turn NOT_ESTABLISHED into evidence of absence.
+- Include independent query-transformation validation as a search direction.
+- Do not generate unverified citations.
+- Treat novelty as unresolved unless evidence supports a bounded distinction.
+
+============================================================
+ACCEPTANCE CRITERIA
+============================================================
+
+The primary gate passes only if:
+- All defined in-contract valid cases accept.
+- All defined in-contract invalid cases reject.
+- Accepted cases match the independent set-valued oracle.
+- Rejection/binding-failure cases cause zero subsequent protected reads.
+- Fixed-pipeline unsafe AST mutations reject before execution.
+- No unauthorized result is observed in the fixed-pipeline audit.
+- No missing authorized result is observed in accepted valid cases.
+- Generated-case accounting is internally consistent.
+- Historical failures remain reproducible or explicitly archived.
+- Blocked and unsupported tests are reported separately.
+- No primary failure is hidden by xfail, skip, exception swallowing, or
+  relabeling without a documented contract justification.
+
+Passing this finite audit is bounded evidence, not a proof of general security.
+
+FINAL RESPONSE REQUIRED FROM CODEX
+Return:
+1. Repository findings.
+2. Files changed.
+3. Final implemented contract.
+4. Execution/trust boundary.
+5. Exact commands run.
+6. Actual suite results, separately classified.
+7. Remaining failures with minimized counterexamples.
+8. Blocked or unrun work.
+9. Paper claims now supported.
+10. Paper claims still unsupported.
+11. Exact command for the user to reproduce the complete core audit.
+
+If a phase cannot be completed, stop short of claiming success and explain
+the specific missing implementation or evidence.

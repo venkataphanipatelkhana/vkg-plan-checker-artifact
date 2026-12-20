@@ -1,0 +1,34 @@
+[
+  {
+    "command": [
+      "python3.12",
+      "-m",
+      "reconciliation.run_all"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 10.042448457999853,
+    "full_combined_output": "release/logs/01.log"
+  },
+  {
+    "command": [
+      "python3.12",
+      "-m",
+      "reconciliation.audit"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 5.9170577920012875,
+    "full_combined_output": "release/logs/02.log"
+  },
+  {
+    "command": [
+      "python3.12",
+      "-m",
+      "reconciliation.audit",
+      "--case",
+      "edge:fixed_optimizer_m2_restriction"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.1908875410008477,
+    "full_combined_output": "release/logs/03.log"
+  }
+]

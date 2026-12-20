@@ -1,0 +1,5 @@
+activation: Decision(status='ACCEPT', reason='OK', metadata=())
+a ACCEPT [('["current","A","1"]', 'shared'), ('["legacy","acct-101","1"]', 'shared')]
+b ACCEPT [('["current","B","1"]', 'shared'), ('["legacy","acct-202","1"]', 'shared')]
+ab ACCEPT [('["current","A","1"]', 'shared'), ('["current","B","1"]', 'shared'), ('["legacy","acct-101","1"]', 'shared'), ('["legacy","acct-202","1"]', 'shared')]
+empty ACCEPT []

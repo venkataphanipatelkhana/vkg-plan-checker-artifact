@@ -1,0 +1,5 @@
+{"caller": "a", "rows": [["[\"current_cases\",\"A\",\"1\"]", "A current"], ["[\"legacy_cases\",\"acct-101\",\"1\"]", "A legacy"]], "oracle_agrees": true}
+{"caller": "ab", "rows": [["[\"current_cases\",\"A\",\"1\"]", "A current"], ["[\"current_cases\",\"B\",\"1\"]", "B current"], ["[\"legacy_cases\",\"acct-101\",\"1\"]", "A legacy"], ["[\"legacy_cases\",\"acct-202\",\"1\"]", "B legacy"]], "oracle_agrees": true}
+Activation-only baseline unauthorized rows: 1
+T13 rejected: missing or incorrect trusted scope
+T14 L3 passed; faulty optimizer unauthorized rows: 1

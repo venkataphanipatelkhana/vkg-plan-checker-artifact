@@ -1,0 +1,62 @@
+name: vkg-coverage-integration
+services:
+  postgres:
+    image: postgres:16.8-bookworm
+    profiles: [integration]
+    environment: {POSTGRES_DB: vkg, POSTGRES_USER: postgres, POSTGRES_PASSWORD: fixture-admin}
+    command: [postgres, -c, log_statement=all, -c, 'log_line_prefix=VKG[%u] ']
+    volumes: ['./integration/init.sql:/docker-entrypoint-initdb.d/init.sql:ro']
+    networks: [backend]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U postgres -d vkg']
+      interval: 2s
+      timeout: 2s
+      retries: 30
+  ontop:
+    build: {context: ., dockerfile: integration/Ontop.Dockerfile}
+    platform: linux/amd64
+    profiles: [integration]
+    environment:
+      ONTOP_MAPPING_FILE: /opt/ontop/input/mapping.obda
+      ONTOP_PROPERTIES_FILE: /opt/ontop/input/ontop.properties
+      ONTOP_LAZY_INIT: 'true'
+    volumes: ['./integration/mapping.obda:/opt/ontop/input/mapping.obda:ro', './integration/ontop.properties:/opt/ontop/input/ontop.properties:ro']
+    networks: [backend]
+    depends_on:
+      postgres: {condition: service_healthy}
+  auth:
+    build: {context: ., dockerfile: integration/Dockerfile}
+    profiles: [integration]
+    environment:
+      MODE: auth
+      CONTEXT_KEY: '${VKG_CONTEXT_KEY:?Run integration/setup.py and use --env-file integration/local.env}'
+      DATABASE_URL: postgresql://context:fixture-context@postgres/vkg
+    volumes: ['./integration/certs:/certs:ro']
+    networks: [backend]
+    depends_on:
+      postgres: {condition: service_healthy}
+  bridge:
+    build: {context: ., dockerfile: integration/Dockerfile}
+    profiles: [integration]
+    environment:
+      MODE: bridge
+      CONTEXT_KEY: '${VKG_CONTEXT_KEY:?Run integration/setup.py and use --env-file integration/local.env}'
+      DATABASE_URL: postgresql://context:fixture-context@postgres/vkg
+    volumes: ['./integration/certs:/certs:ro']
+    networks: [backend]
+    depends_on: [ontop, auth]
+  envoy:
+    image: envoyproxy/envoy:v1.33.2
+    profiles: [integration]
+    ports: ['127.0.0.1:18080:8080']
+    volumes: ['./integration/envoy.yaml:/etc/envoy/envoy.yaml:ro', './integration/certs:/certs:ro']
+    networks: [edge, backend]
+    depends_on: [auth, bridge]
+  probe:
+    image: python:3.12.10-slim-bookworm
+    profiles: [tools]
+    networks: [edge]
+    command: [python, -c, 'import socket; socket.create_connection(("ontop",8080),2)']
+networks:
+  edge: {}
+  backend: {internal: true}

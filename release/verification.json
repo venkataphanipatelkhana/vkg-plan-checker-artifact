@@ -1,0 +1,229 @@
+{
+  "all_requested_numbers_matched": true,
+  "checks": [
+    {
+      "check": "profile",
+      "expected": "vkg-set-1",
+      "observed": "vkg-set-1",
+      "matches": true
+    },
+    {
+      "check": "unique cases",
+      "expected": 4094,
+      "observed": 4094,
+      "matches": true
+    },
+    {
+      "check": "record count",
+      "expected": 4094,
+      "observed": 4094,
+      "matches": true
+    },
+    {
+      "check": "failed expectations",
+      "expected": 0,
+      "observed": 0,
+      "matches": true
+    },
+    {
+      "check": "A_PRIMARY cases",
+      "expected": 293,
+      "observed": 293,
+      "matches": true
+    },
+    {
+      "check": "A_PRIMARY decisions",
+      "expected": {
+        "ACCEPT": 255,
+        "REJECT": 37,
+        "ERROR": 1
+      },
+      "observed": {
+        "ACCEPT": 255,
+        "REJECT": 37,
+        "ERROR": 1
+      },
+      "matches": true
+    },
+    {
+      "check": "B_FINAL_VALIDATION cases",
+      "expected": 3601,
+      "observed": 3601,
+      "matches": true
+    },
+    {
+      "check": "B_FINAL_VALIDATION decisions",
+      "expected": {
+        "ACCEPT": 500,
+        "REJECT": 2901,
+        "ERROR": 200
+      },
+      "observed": {
+        "ACCEPT": 500,
+        "REJECT": 2901,
+        "ERROR": 200
+      },
+      "matches": true
+    },
+    {
+      "check": "C_UNSUPPORTED cases",
+      "expected": 200,
+      "observed": 200,
+      "matches": true
+    },
+    {
+      "check": "C_UNSUPPORTED decisions",
+      "expected": {
+        "ACCEPT": 0,
+        "REJECT": 200,
+        "ERROR": 0
+      },
+      "observed": {
+        "ACCEPT": 0,
+        "REJECT": 200,
+        "ERROR": 0
+      },
+      "matches": true
+    },
+    {
+      "check": "all decisions",
+      "expected": {
+        "ACCEPT": 755,
+        "REJECT": 3138,
+        "ERROR": 201
+      },
+      "observed": {
+        "ACCEPT": 755,
+        "REJECT": 3138,
+        "ERROR": 201
+      },
+      "matches": true
+    },
+    {
+      "check": "protected_select_count",
+      "expected": 853,
+      "observed": 853,
+      "matches": true
+    },
+    {
+      "check": "reads_after_rejection",
+      "expected": 0,
+      "observed": 0,
+      "matches": true
+    },
+    {
+      "check": "reads_after_binding_failure",
+      "expected": 0,
+      "observed": 0,
+      "matches": true
+    },
+    {
+      "check": "accepted bag/set differences",
+      "expected": 206,
+      "observed": 206,
+      "matches": true
+    },
+    {
+      "check": "replay effect witness",
+      "expected": true,
+      "observed": true,
+      "matches": true
+    },
+    {
+      "check": "replay reason",
+      "expected": "MISSING_RESTRICTION",
+      "observed": "MISSING_RESTRICTION",
+      "matches": true
+    },
+    {
+      "check": "replay decision",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "matches": true
+    },
+    {
+      "check": "replay protected SELECTs",
+      "expected": 0,
+      "observed": 0,
+      "matches": true
+    },
+    {
+      "check": "M2 guarded in candidate",
+      "expected": [
+        true
+      ],
+      "observed": [
+        true
+      ],
+      "matches": true
+    },
+    {
+      "check": "M2 guard absent in final",
+      "expected": [
+        false
+      ],
+      "observed": [
+        false
+      ],
+      "matches": true
+    },
+    {
+      "check": "archived profile",
+      "expected": "spec4-audit-1",
+      "observed": "spec4-audit-1",
+      "matches": true
+    },
+    {
+      "check": "archived cases",
+      "expected": 3612,
+      "observed": 3612,
+      "matches": true
+    },
+    {
+      "check": "archived failed expectations",
+      "expected": 402,
+      "observed": 402,
+      "matches": true
+    },
+    {
+      "check": "archived counterexamples",
+      "expected": 402,
+      "observed": 402,
+      "matches": true
+    },
+    {
+      "check": "archived IDs/seeds/failure signatures reproduced",
+      "expected": true,
+      "observed": true,
+      "matches": true
+    },
+    {
+      "check": "full commands exits",
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "observed": [
+        0,
+        0,
+        0
+      ],
+      "matches": true
+    },
+    {
+      "check": "run_all and direct audit case records identical",
+      "expected": "ce732a65e79d210ab35e573e560fe8ff8b5c81da32f04bf5839c8f24cada8c81",
+      "observed": "ce732a65e79d210ab35e573e560fe8ff8b5c81da32f04bf5839c8f24cada8c81",
+      "matches": true
+    },
+    {
+      "check": "all copied inputs unchanged",
+      "expected": true,
+      "observed": true,
+      "matches": true
+    }
+  ],
+  "environment_discrepancy": "Python 3.12.14 and SQLite 3.53.4 match. Current platform macOS 27.2.1 differs from paper macOS 15.2.",
+  "runtime_requirement_discrepancy": "Python dependencies are standard library only. run_all also requires an existing Docker CLI executable on PATH; no daemon is required for core completion."
+}

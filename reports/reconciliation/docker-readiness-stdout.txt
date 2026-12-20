@@ -1,0 +1,6 @@
+Client:
+ Debug Mode: false
+ Plugins:
+
+Server:
+ERROR: Cannot connect to the Docker daemon at unix://<USER_HOME>/.docker/run/docker.sock. Is the docker daemon running?

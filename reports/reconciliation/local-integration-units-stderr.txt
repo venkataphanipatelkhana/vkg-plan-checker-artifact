@@ -1,0 +1,15 @@
+test_expired (integration.test_security.SecurityTests.test_expired) ... ok
+test_query_bound (integration.test_security.SecurityTests.test_query_bound) ... ok
+test_scope_A (integration.test_security.SecurityTests.test_scope_A) ... ok
+test_scope_AB (integration.test_security.SecurityTests.test_scope_AB) ... ok
+test_scope_injection (integration.test_security.SecurityTests.test_scope_injection) ... ok
+test_summary (integration.test_security.SecurityTests.test_summary) ... ok
+test_tampering (integration.test_security.SecurityTests.test_tampering) ... ok
+test_unsupported_query (integration.test_security.SecurityTests.test_unsupported_query) ... ok
+test_valid_signed_context (integration.test_security.SecurityTests.test_valid_signed_context) ... ok
+test_wrong_key (integration.test_security.SecurityTests.test_wrong_key) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+OK

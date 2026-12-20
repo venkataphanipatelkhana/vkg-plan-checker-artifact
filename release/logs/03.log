@@ -1,0 +1,26 @@
+{
+  "gate": "PASSED",
+  "cases": 1,
+  "unique_failed_cases": 0,
+  "suites": {
+    "B_FINAL_VALIDATION": {
+      "cases": 1,
+      "passed": 1,
+      "failed": 0,
+      "decisions": {
+        "REJECT": 1
+      }
+    }
+  },
+  "categories": {},
+  "metrics": {
+    "protected_select_count": 0,
+    "reads_after_rejection": 0,
+    "reads_after_binding_failure": 0,
+    "unauthorized_result_count": 0,
+    "unexpected_result_count": 0,
+    "authorized_result_missing_count": 0,
+    "oracle_result_mismatch": 0
+  },
+  "runtime_seconds": 0.00573945799987996
+}

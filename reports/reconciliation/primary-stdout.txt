@@ -1,0 +1,46 @@
+{
+  "gate": "PASSED",
+  "cases": 4094,
+  "unique_failed_cases": 0,
+  "suites": {
+    "A_PRIMARY": {
+      "cases": 293,
+      "passed": 293,
+      "failed": 0,
+      "decisions": {
+        "ACCEPT": 255,
+        "REJECT": 37,
+        "ERROR": 1
+      }
+    },
+    "B_FINAL_VALIDATION": {
+      "cases": 3601,
+      "passed": 3601,
+      "failed": 0,
+      "decisions": {
+        "REJECT": 2901,
+        "ACCEPT": 500,
+        "ERROR": 200
+      }
+    },
+    "C_UNSUPPORTED": {
+      "cases": 200,
+      "passed": 200,
+      "failed": 0,
+      "decisions": {
+        "REJECT": 200
+      }
+    }
+  },
+  "categories": {},
+  "metrics": {
+    "protected_select_count": 853,
+    "reads_after_rejection": 0,
+    "reads_after_binding_failure": 0,
+    "unauthorized_result_count": 0,
+    "unexpected_result_count": 0,
+    "authorized_result_missing_count": 0,
+    "oracle_result_mismatch": 0
+  },
+  "runtime_seconds": 5.808751958000357
+}

@@ -1,0 +1,8 @@
+primary exit 0
+fixed-demo exit 0
+local-integration-units exit 0
+legacy-units exit 0
+historical-generated exit 1
+legacy-demo exit 0
+docker-readiness exit 1
+compose-readiness exit 0

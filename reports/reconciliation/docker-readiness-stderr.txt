@@ -1,0 +1,16 @@
+WARNING: Plugin "<USER_HOME>/.docker/cli-plugins/docker-desktop" is not valid: failed to fetch metadata: fork/exec <USER_HOME>/.docker/cli-plugins/docker-desktop: no such file or directory
+WARNING: Plugin "<USER_HOME>/.docker/cli-plugins/docker-dhi" is not valid: failed to fetch metadata: fork/exec <USER_HOME>/.docker/cli-plugins/docker-dhi: no such file or directory
+WARNING: Plugin "<USER_HOME>/.docker/cli-plugins/docker-scout" is not valid: failed to fetch metadata: fork/exec <USER_HOME>/.docker/cli-plugins/docker-scout: no such file or directory
+WARNING: Plugin "<USER_HOME>/.docker/cli-plugins/docker-sandbox" is not valid: failed to fetch metadata: fork/exec <USER_HOME>/.docker/cli-plugins/docker-sandbox: no such file or directory
+WARNING: Plugin "<USER_HOME>/.docker/cli-plugins/docker-buildx" is not valid: failed to fetch metadata: fork/exec <USER_HOME>/.docker/cli-plugins/docker-buildx: no such file or directory
+WARNING: Plugin "<USER_HOME>/.docker/cli-plugins/docker-init" is not valid: failed to fetch metadata: fork/exec <USER_HOME>/.docker/cli-plugins/docker-init: no such file or directory
+WARNING: Plugin "<USER_HOME>/.docker/cli-plugins/docker-model" is not valid: failed to fetch metadata: fork/exec <USER_HOME>/.docker/cli-plugins/docker-model: no such file or directory
+WARNING: Plugin "<USER_HOME>/.docker/cli-plugins/docker-pass" is not valid: failed to fetch metadata: fork/exec <USER_HOME>/.docker/cli-plugins/docker-pass: no such file or directory
+WARNING: Plugin "<USER_HOME>/.docker/cli-plugins/docker-mcp" is not valid: failed to fetch metadata: fork/exec <USER_HOME>/.docker/cli-plugins/docker-mcp: no such file or directory
+WARNING: Plugin "<USER_HOME>/.docker/cli-plugins/docker-offload" is not valid: failed to fetch metadata: fork/exec <USER_HOME>/.docker/cli-plugins/docker-offload: no such file or directory
+WARNING: Plugin "<USER_HOME>/.docker/cli-plugins/docker-extension" is not valid: failed to fetch metadata: fork/exec <USER_HOME>/.docker/cli-plugins/docker-extension: no such file or directory
+WARNING: Plugin "<USER_HOME>/.docker/cli-plugins/docker-agent" is not valid: failed to fetch metadata: fork/exec <USER_HOME>/.docker/cli-plugins/docker-agent: no such file or directory
+WARNING: Plugin "<USER_HOME>/.docker/cli-plugins/docker-ai" is not valid: failed to fetch metadata: fork/exec <USER_HOME>/.docker/cli-plugins/docker-ai: no such file or directory
+WARNING: Plugin "<USER_HOME>/.docker/cli-plugins/docker-compose" is not valid: failed to fetch metadata: fork/exec <USER_HOME>/.docker/cli-plugins/docker-compose: no such file or directory
+WARNING: Plugin "<USER_HOME>/.docker/cli-plugins/docker-debug" is not valid: failed to fetch metadata: fork/exec <USER_HOME>/.docker/cli-plugins/docker-debug: no such file or directory
+errors pretty printing info

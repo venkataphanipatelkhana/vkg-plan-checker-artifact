@@ -1,0 +1,15 @@
+{
+  "original_files": 388,
+  "copied_unchanged_files": 49,
+  "excluded_files": 339,
+  "no_original_files_deleted": true,
+  "private_keys_excluded": 3,
+  "original_bytecode_files_excluded": 32,
+  "intermediate_zips_excluded": 8,
+  "pattern_flagged_original_files": 60,
+  "python_third_party_requirements_for_three_commands": [],
+  "external_requirement": "Existing Docker CLI on PATH for run_all readiness probes; daemon and Compose v2 not required to finish core audit",
+  "synthetic_credentials": "Public fixture-a/fixture-ab tokens, literal unit-test key secret, and fixture database passwords are unchanged fixture inputs, not private deployment credentials.",
+  "emails": "No email addresses detected in scanned text",
+  "absolute_path_dependency": "No personal absolute paths in selected Python source; entry points write resolved interpreter/project paths to generated metadata."
+}

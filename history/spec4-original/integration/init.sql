@@ -1,0 +1,18 @@
+CREATE TABLE current_cases(case_id text, customer_id text NOT NULL, status text, summary text, PRIMARY KEY(customer_id,case_id));
+CREATE TABLE legacy_cases(legacy_case_id text, account_id text NOT NULL, state text, description text, PRIMARY KEY(account_id,legacy_case_id));
+CREATE TABLE crosswalk(customer_id text PRIMARY KEY, account_id text UNIQUE NOT NULL);
+INSERT INTO crosswalk VALUES ('A','acct-101'),('B','acct-202');
+INSERT INTO current_cases VALUES ('1','A','open','A current'),('2','A','closed','A closed'),('1','B','open','B current'),('2','B','closed','B closed');
+INSERT INTO legacy_cases VALUES ('1','acct-101','open','A legacy'),('2','acct-101','closed','A closed'),('1','acct-202','open','B legacy'),('2','acct-202','closed','B closed');
+CREATE TABLE schema_epoch(version bigint NOT NULL);
+INSERT INTO schema_epoch VALUES(1);
+CREATE FUNCTION bump_schema() RETURNS event_trigger LANGUAGE plpgsql AS $$ BEGIN UPDATE schema_epoch SET version=version+1; END $$;
+CREATE ROLE ontop LOGIN PASSWORD 'fixture-ontop';
+GRANT CONNECT ON DATABASE vkg TO ontop;
+GRANT USAGE ON SCHEMA public TO ontop;
+GRANT SELECT ON current_cases,legacy_cases,crosswalk TO ontop;
+CREATE ROLE context LOGIN PASSWORD 'fixture-context';
+GRANT CONNECT ON DATABASE vkg TO context;
+GRANT USAGE ON SCHEMA public TO context;
+GRANT SELECT ON schema_epoch,current_cases,legacy_cases,crosswalk TO context;
+CREATE EVENT TRIGGER schema_change ON ddl_command_end EXECUTE FUNCTION bump_schema();

@@ -1,0 +1,57 @@
+{
+  "scope": "Publication-only generated path metadata and final output manifest hashes. No source, fixture, descriptor, oracle, case record, expected result or copied input changed.",
+  "placeholders": [
+    "<ARTIFACT_ROOT>",
+    "<BASELINE_TMP>",
+    "<USER_HOME>",
+    "<SYSTEM_TMP>"
+  ],
+  "three_full_command_logs_unchanged": true,
+  "files": [
+    {
+      "file": "release/environment.json",
+      "before_sha256": "f173f458166d2b88a13d87d43e46793763dfce427251b78a4b7ec0fbe781bea0",
+      "release_sha256": "7e08f1a75b96df7574683b57c0fe3628a80842fe90682f793b7ef830b4f07e9a"
+    },
+    {
+      "file": "reports/evaluation-summary.md",
+      "before_sha256": "bbf74dd68df3b5fcecbfee30d0fe0dc083ef97027bdc22b53852364e7d004c23",
+      "release_sha256": "a5d2d3447f5fa86d3746cf79e9f33bb402498fe7d326c6344d1cd87601d8ec90"
+    },
+    {
+      "file": "reports/reconciliation/summary.json",
+      "before_sha256": "1d33b0a31989be9030edfb63968c1186893bd86767a0a537674677733f5abf28",
+      "release_sha256": "ce19f77784c0b61c3fc079f6536a51eb1d606c36bce8119ef2596b1d1af50368"
+    },
+    {
+      "file": "reports/reconciliation/replay-summary.json",
+      "before_sha256": "75fecd176ffdd64c305cc14f088b0aa440f66e948f2d32d7790d173de46aee75",
+      "release_sha256": "f05bdc711a86fef6161942bf273c14f304ae023339aab4a90b9dfbd823468683"
+    },
+    {
+      "file": "reports/reconciliation/compose-readiness-stdout.txt",
+      "before_sha256": "b816e457689834c68b5df7f05623151101f5ce73821d99be86df677acb6cc48f",
+      "release_sha256": "62c76a9daafd09a275d42085383ad3b091c44ab3abcaad7a5195488b70fdcd7c"
+    },
+    {
+      "file": "reports/reconciliation/REPORT.md",
+      "before_sha256": "bbf74dd68df3b5fcecbfee30d0fe0dc083ef97027bdc22b53852364e7d004c23",
+      "release_sha256": "a5d2d3447f5fa86d3746cf79e9f33bb402498fe7d326c6344d1cd87601d8ec90"
+    },
+    {
+      "file": "reports/reconciliation/docker-readiness-stderr.txt",
+      "before_sha256": "c43bddea7190c397a6058ae1b6b09f804f8f41ebb99d75766d1e9039fe4ed55a",
+      "release_sha256": "b3e1297b7dbb7cbab082f6d22acd6727f6b65a8fa5de657370d2b3a7f7194925"
+    },
+    {
+      "file": "reports/reconciliation/manifest.json",
+      "before_sha256": "20d0eb30a189cd5f9366c0992a3221b5a46b66f2c7fcb69ffa39c1287590e016",
+      "release_sha256": "02a8f42ec7ff5f56322ef36b8006594ddc924b5cef37c4ef921e4e08810a13d8"
+    },
+    {
+      "file": "reports/reconciliation/docker-readiness-stdout.txt",
+      "before_sha256": "1ffc43252e3052a7f31ffa8918987084bc9e91a0d60d2a9d4893ac8fcc30d6dc",
+      "release_sha256": "582adb6afb5ea958be2302d883159607a670f3b434bf3157e5384931e41890b2"
+    }
+  ]
+}

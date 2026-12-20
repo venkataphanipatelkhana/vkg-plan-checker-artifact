@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this research artifact, please cite it using this metadata."
+type: software
+title: "Access Control for Virtual Knowledge Graphs: Fail-Closed Authorization Checking of Restricted Query Plans"
+version: "1.0"
+date-released: "2026-12-19"
+license: MIT
+authors:
+  - family-names: Patelkhana
+    given-names: Venkata Phani
+    orcid: "https://orcid.org/0009-0007-3757-7785"
+abstract: "Research artifact containing the reconciled vkg-set-1 restricted-plan authorization audit and the preserved spec4-audit-1 audit with its original failed expectations."
+keywords:
+  - virtual knowledge graphs
+  - access control
+  - authorization
+  - reproducibility

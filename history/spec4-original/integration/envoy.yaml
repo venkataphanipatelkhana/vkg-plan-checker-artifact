@@ -1,0 +1,99 @@
+static_resources:
+  listeners:
+  - name: public
+    address:
+      socket_address: {address: 0.0.0.0, port_value: 8080}
+    filter_chains:
+    - filters:
+      - name: envoy.filters.network.http_connection_manager
+        typed_config:
+          '@type': type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+          stat_prefix: ingress
+          route_config:
+            name: routes
+            virtual_hosts:
+            - name: vkg
+              domains: ['*']
+              routes:
+              - match: {path: /sparql}
+                route: {cluster: bridge, timeout: 30s}
+          http_filters:
+          - name: envoy.filters.http.lua
+            typed_config:
+              '@type': type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
+              inline_code: |
+                function envoy_on_request(handle)
+                  local headers = handle:headers()
+                  headers:remove("x-vkg-context")
+                  headers:remove("x-vkg-identity")
+                  headers:remove("x-vkg-entitlements")
+                  headers:remove("x-vkg-schema")
+                end
+          - name: envoy.filters.http.ext_authz
+            typed_config:
+              '@type': type.googleapis.com/envoy.extensions.filters.http.ext_authz.v3.ExtAuthz
+              failure_mode_allow: false
+              with_request_body: {max_request_bytes: 8192, allow_partial_message: false}
+              http_service:
+                server_uri: {uri: 'https://auth:8080', cluster: auth, timeout: 3s}
+                authorization_request:
+                  allowed_headers:
+                    patterns:
+                    - exact: authorization
+                    - exact: content-type
+                authorization_response:
+                  allowed_upstream_headers:
+                    patterns:
+                    - exact: x-vkg-context
+          - name: envoy.filters.http.router
+            typed_config:
+              '@type': type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+  clusters:
+  - name: auth
+    transport_socket:
+      name: envoy.transport_sockets.tls
+      typed_config:
+        '@type': type.googleapis.com/envoy.extensions.transport_sockets.tls.v3.UpstreamTlsContext
+        sni: auth
+        common_tls_context:
+          tls_certificates:
+          - certificate_chain: {filename: /certs/client.crt}
+            private_key: {filename: /certs/client.key}
+          validation_context:
+            trusted_ca: {filename: /certs/ca.crt}
+            match_typed_subject_alt_names:
+            - san_type: DNS
+              matcher: {exact: auth}
+    type: STRICT_DNS
+    connect_timeout: 2s
+    load_assignment:
+      cluster_name: auth
+      endpoints:
+      - lb_endpoints:
+        - endpoint:
+            address:
+              socket_address: {address: auth, port_value: 8080}
+  - name: bridge
+    transport_socket:
+      name: envoy.transport_sockets.tls
+      typed_config:
+        '@type': type.googleapis.com/envoy.extensions.transport_sockets.tls.v3.UpstreamTlsContext
+        sni: bridge
+        common_tls_context:
+          tls_certificates:
+          - certificate_chain: {filename: /certs/client.crt}
+            private_key: {filename: /certs/client.key}
+          validation_context:
+            trusted_ca: {filename: /certs/ca.crt}
+            match_typed_subject_alt_names:
+            - san_type: DNS
+              matcher: {exact: bridge}
+    type: STRICT_DNS
+    connect_timeout: 2s
+    load_assignment:
+      cluster_name: bridge
+      endpoints:
+      - lb_endpoints:
+        - endpoint:
+            address:
+              socket_address: {address: bridge, port_value: 8080}

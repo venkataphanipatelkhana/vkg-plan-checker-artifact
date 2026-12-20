@@ -1,0 +1,71 @@
+{
+  "contract": "vkg-set-1",
+  "timestamp_utc": "2026-12-20T00:55:09.010397+00:00",
+  "command": [
+    "<ARTIFACT_ROOT>/reconciliation/audit.py",
+    "--case",
+    "edge:fixed_optimizer_m2_restriction"
+  ],
+  "gate": "PASSED",
+  "cases": 1,
+  "unique_failed_cases": 0,
+  "suites": {
+    "B_FINAL_VALIDATION": {
+      "cases": 1,
+      "passed": 1,
+      "failed": 0,
+      "decisions": {
+        "REJECT": 1
+      }
+    }
+  },
+  "categories": {},
+  "category_overlap": {},
+  "metrics": {
+    "protected_select_count": 0,
+    "reads_after_rejection": 0,
+    "reads_after_binding_failure": 0,
+    "unauthorized_result_count": 0,
+    "unexpected_result_count": 0,
+    "authorized_result_missing_count": 0,
+    "oracle_result_mismatch": 0
+  },
+  "families": {
+    "fixed_optimizer_m2_restriction": 1
+  },
+  "seeds": [],
+  "runtime_seconds": 0.00573945799987996,
+  "environment": {
+    "os": "macOS-27.2.1-x86_64-i386-64bit",
+    "python": "3.12.14 (main, Aug 12 2026, 13:57:54) [Clang 17.0.0 (clang-1700.6.4.2)]",
+    "sqlite_module": "2.6.0",
+    "sqlite_runtime": "3.53.4",
+    "dependencies": "stdlib only"
+  },
+  "bounds": {
+    "max_depth": 48,
+    "max_nodes": 256,
+    "max_mappings": 8,
+    "construction": "finite product of predicate selection, callers, projection, order, filter placement; seeded mutations and 3-branch reassociation; not exhaustive language enumeration"
+  },
+  "source_hashes": {
+    "vkg_coverage/__init__.py": "50e99f7f0b6511d017f85a9cecc71640a19c5054932fcd686ee464d04d305e2a",
+    "vkg_coverage/core.py": "28e083954e100f3d353cb27809d91cac405da8c01fbd4a8b0dc2a76b23990d88",
+    "vkg_coverage/demo.py": "400380e8da4517ee8a07e6a0cf96a88ee4b60c379245092bddc4bd0b276d3888",
+    "vkg_coverage/legacy_core.py": "1bf7ec043fb60268b1f17ae6e260128837ee734a542a7aae4a738ed0c5449669",
+    "vkg_coverage/legacy_demo.py": "3da73bca366f79a6b1378eeabf3044d2dcd0b5c173ca34405e2054ee3cd6ace1",
+    "vkg_coverage/oracle.py": "468e39b37553d342131ecebc903cdd60f279c80ea19685a880d34387a30f9e40",
+    "vkg_coverage/restricted.py": "7c1bbc77e7bfdfbb203c1ce36c021c32cd6b2afdb4d0ac06856a6085f5f15b7c",
+    "reconciliation/audit.py": "6bf194b351b93b3cffe4fa0e37186d0186c4adfc7087ceddc280b58ea910b16a",
+    "reconciliation/reference.py": "78bd999a251327e98e9165d7c4ddf52792804b11a2c117b55e52237e1991bde5",
+    "reconciliation/report.py": "ae137a7a371a8723a18f01e37985903d1d5a0c9378e3783cc7d75f29f4d492d5",
+    "reconciliation/run_all.py": "0aeae482d3c75ba64f7b20ecedbfcda58046f8e0371a1ab2a022b0b9b2597524",
+    "reconciliation/witness.py": "7a030d9004979c61168351c542ab34beaa62147dda21476a8b0f70c5c05e9600",
+    "integration/security.py": "48ae9fad4359e3c5a16a862899dc06972531cac5bb4ede7478bf1139184dcaaf",
+    "integration/test_security.py": "cae9963ecdad878eb6e8e3cac4f6ac18b89a152ff63991e02ce3b6c65752983e",
+    "tests/test_core.py": "c3ba662e8643d906fbd8e9bcdb843942ab74b3be8ea12a8cfeeb5ded09f4fdb0"
+  },
+  "legacy": "Separate archived baseline; not included in primary totals",
+  "integration": "NOT_RUN; separate runner and manifest",
+  "performance": "Runtime is audit wall time, not query latency. No performance benchmark claim."
+}

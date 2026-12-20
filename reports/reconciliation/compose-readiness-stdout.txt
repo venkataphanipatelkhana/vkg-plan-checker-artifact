@@ -1,0 +1,23 @@
+Docker Compose
+
+Usage:
+  docker compose [command]
+
+Available Commands:
+  convert     Converts the compose file to a cloud format (default: cloudformation)
+  down        
+  logs        
+  ls          
+  ps          
+  up          
+
+Flags:
+  -h, --help   help for compose
+
+Global Flags:
+      --config DIRECTORY   Location of the client config files DIRECTORY (default "<USER_HOME>/.docker")
+  -c, --context string     context
+  -D, --debug              enable debug output in the logs
+  -H, --host string        Daemon socket(s) to connect to
+
+Use "docker compose [command] --help" for more information about a command.

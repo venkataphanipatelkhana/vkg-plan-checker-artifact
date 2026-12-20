@@ -1,0 +1,10 @@
+{
+  "python": "3.12.14 (main, Aug 12 2026, 13:57:54) [Clang 17.0.0 (clang-1700.6.4.2)]",
+  "sqlite": "3.53.4",
+  "sqlite_module": "2.6.0",
+  "platform": "macOS-27.2.1-x86_64-i386-64bit",
+  "prefix": "<ARTIFACT_ROOT>/.venv",
+  "base_prefix": "/usr/local/opt/python@3.12/Frameworks/Python.framework/Versions/3.12",
+  "user_site": false,
+  "installed_distributions": []
+}

@@ -1,0 +1,16 @@
+{
+  "task_sha256": "707fd027057d683f5507fe6c00803b7de0c59dac66c8c0e5f92182f89924f6b5",
+  "current_report": "reports/reconciliation/REPORT.md",
+  "current_gate": "PASSED",
+  "current_cases": 4094,
+  "current_failed_cases": 0,
+  "documentation_sha256": {
+    "docs/implemented_contract.md": "1b41d2d9c425f3674e288de6ffc38b6b16e2a032217c44395040930b37467044",
+    "docs/paper_evidence_map.md": "991aebd59c14bad3468b654b04aed4867348f0ba7114d7907316b59fe980f0dc",
+    "docs/reconciliation_plan.md": "fcc15299117b4fa270cb8ebbccd6686980563859d616b14a5ebcca237f11356f",
+    "docs/reconciliation_task.txt": "707fd027057d683f5507fe6c00803b7de0c59dac66c8c0e5f92182f89924f6b5",
+    "docs/related_work_verification.md": "ac26f8434f5216e61b3502db81c3f9bb738ce1b1e9e1152664eb931c06ddf10c",
+    "docs/threat_matrix.md": "731555dab22efe7c94b962da9f7707d484f63c3426013e47d75ccfeba49a303c"
+  },
+  "verification": "Unique case IDs and suite/metric accounting verified by the runner. Original failure-signature preservation is recorded in manifest.json."
+}
